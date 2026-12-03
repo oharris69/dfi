@@ -1,0 +1,72 @@
+/* Source: 560x315 iframe, left-aligned in the rich-text column,
+   24px below the preceding text and ~48px above the next text line. */
+.embed-video {
+  width: 100%;
+  max-width: 560px;
+  margin: 24px 0 48px;
+}
+
+.embed-video .embed-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.embed-video .embed-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.embed-video .embed-video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.embed-video .embed-video-placeholder picture,
+.embed-video .embed-video-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.embed-video .embed-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  background-color: rgb(0 0 0 / 70%);
+}
+
+.embed-video .embed-video-play::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-35%, -50%);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 18px solid #fff;
+}
+
+.embed-video .embed-video-placeholder:hover .embed-video-play,
+.embed-video .embed-video-placeholder:focus-visible .embed-video-play {
+  background-color: #f00;
+}

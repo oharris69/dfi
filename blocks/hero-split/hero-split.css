@@ -1,0 +1,104 @@
+/* hero-split: values from https://dfi.wi.gov/ #feature (see migration-work/hero-split-extracted.css) */
+
+/* full-bleed: the source hero sits in .container-fluid with no side gutter */
+main > .section > .hero-split-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.hero-split {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-color);
+}
+
+/* the source hides the photo below its 576px (col-sm) breakpoint */
+.hero-split .hero-split-media {
+  display: none;
+  line-height: 0;
+}
+
+.hero-split .hero-split-media picture,
+.hero-split .hero-split-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-split .hero-split-media img {
+  object-fit: cover;
+}
+
+/* column gutter 12px + .intro-wrap padding 60px 20px */
+.hero-split .hero-split-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 32px;
+  font-size: 18px;
+}
+
+.hero-split .hero-split-eyebrow {
+  margin: 0;
+  color: var(--muted-text-color);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 27px;
+}
+
+.hero-split h1 {
+  margin: 0;
+  color: var(--heading-color);
+  font-size: calc(1.375rem + 1.5vw);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* source span.divide, removed by the import */
+.hero-split h1::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  margin: 20px 0;
+  background-color: var(--brand-gold);
+}
+
+.hero-split .hero-split-content p:not(.hero-split-eyebrow) {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 28.8px;
+}
+
+@media (width >= 576px) {
+  .hero-split {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .hero-split .hero-split-media {
+    display: block;
+  }
+
+  .hero-split .hero-split-media,
+  .hero-split .hero-split-content {
+    box-sizing: border-box;
+    flex: 0 0 50%;
+    min-width: 0;
+  }
+
+  .hero-split.hero-split-no-media .hero-split-content {
+    flex-basis: 100%;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-split h1 {
+    font-size: 40px;
+  }
+
+  .hero-split h1,
+  .hero-split .hero-split-content p:not(.hero-split-eyebrow) {
+    max-width: 60%;
+  }
+}

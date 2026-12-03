@@ -1,0 +1,250 @@
+/* searchable table: DataTables 2 + Bootstrap 5 "table table-striped" look from the source */
+.searchable-table {
+  padding: 24px 0;
+  color: #000;
+  font-size: 16px;
+  line-height: normal;
+}
+
+/* toolbar: search (and optional year filter) */
+.searchable-table .searchable-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.searchable-table .searchable-table-year {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 420px;
+}
+
+.searchable-table .searchable-table-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.searchable-table .searchable-table-toolbar input,
+.searchable-table .searchable-table-toolbar select {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 31px;
+  padding: 4px 8px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #212529;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.searchable-table .searchable-table-toolbar input:focus,
+.searchable-table .searchable-table-toolbar select:focus {
+  border-color: #86b7fe;
+  outline: 0;
+  box-shadow: 0 0 0 4px rgb(13 110 253 / 25%);
+}
+
+/* table */
+.searchable-table .searchable-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.searchable-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.searchable-table th,
+.searchable-table td {
+  padding: 8px;
+  border-bottom: 1px solid #dee2e6;
+  background-color: #fff;
+  text-align: left;
+  vertical-align: top;
+}
+
+.searchable-table th {
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.searchable-table .searchable-table-empty td {
+  text-align: center;
+}
+
+.searchable-table tbody tr:nth-child(odd) td {
+  box-shadow: inset 0 0 0 9999px rgb(0 0 0 / 5%);
+}
+
+.searchable-table td > :first-child {
+  margin-top: 0;
+}
+
+.searchable-table td > :last-child {
+  margin-bottom: 0;
+}
+
+.searchable-table th.searchable-table-numeric,
+.searchable-table td.searchable-table-numeric {
+  text-align: right;
+}
+
+/* sortable header: label plus stacked up/down arrows at the cell edge */
+.searchable-table .searchable-table-sort {
+  all: unset;
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.searchable-table .searchable-table-sort:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.searchable-table .searchable-table-sort::before,
+.searchable-table .searchable-table-sort::after {
+  position: absolute;
+  right: 2px;
+  font-size: 0.8em;
+  line-height: 9px;
+  opacity: 0.125;
+}
+
+.searchable-table .searchable-table-sort::before {
+  content: '\25B2' / '';
+  bottom: 50%;
+}
+
+.searchable-table .searchable-table-sort::after {
+  content: '\25BC' / '';
+  top: 50%;
+}
+
+.searchable-table th[aria-sort='ascending'] .searchable-table-sort::before,
+.searchable-table th[aria-sort='descending'] .searchable-table-sort::after {
+  opacity: 0.6;
+}
+
+.searchable-table th.searchable-table-numeric .searchable-table-sort {
+  padding-right: 0;
+  padding-left: 16px;
+}
+
+.searchable-table th.searchable-table-numeric .searchable-table-sort::before,
+.searchable-table th.searchable-table-numeric .searchable-table-sort::after {
+  right: auto;
+  left: 0;
+}
+
+/* footer: info + bootstrap pagination */
+.searchable-table .searchable-table-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+  text-align: center;
+}
+
+.searchable-table .searchable-table-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 2px 0;
+}
+
+.searchable-table .searchable-table-pagination[hidden] {
+  display: none;
+}
+
+.searchable-table .searchable-table-page,
+.searchable-table .searchable-table-ellipsis {
+  position: relative;
+  display: block;
+  margin: 0 0 0 -1px;
+  padding: 6px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 0;
+  background-color: #fff;
+  color: #0d6efd;
+  font: inherit;
+  line-height: normal;
+  text-align: center;
+}
+
+.searchable-table .searchable-table-pagination > :first-child {
+  margin-left: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.searchable-table .searchable-table-pagination > :last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.searchable-table .searchable-table-page {
+  cursor: pointer;
+}
+
+.searchable-table .searchable-table-page:hover,
+.searchable-table .searchable-table-page:focus-visible {
+  z-index: 2;
+  background-color: #e9ecef;
+  color: #0a58ca;
+}
+
+.searchable-table .searchable-table-page:focus-visible {
+  z-index: 3;
+  outline: 0;
+  box-shadow: 0 0 0 4px rgb(13 110 253 / 25%);
+}
+
+.searchable-table .searchable-table-page:disabled:not(.active),
+.searchable-table .searchable-table-ellipsis {
+  background-color: #e9ecef;
+  color: rgb(33 37 41 / 75%);
+  cursor: default;
+}
+
+.searchable-table .searchable-table-page.active {
+  z-index: 3;
+  border-color: #0d6efd;
+  background-color: #0d6efd;
+  color: #fff;
+  cursor: default;
+}
+
+@media (width >= 900px) {
+  .searchable-table {
+    padding: 8px 8px 24px;
+  }
+
+  .searchable-table .searchable-table-toolbar {
+    justify-content: flex-end;
+    margin-bottom: 24px;
+  }
+
+  .searchable-table .searchable-table-year {
+    margin-right: auto;
+  }
+
+  .searchable-table .searchable-table-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 24px;
+    text-align: left;
+  }
+}
