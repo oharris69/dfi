@@ -1,0 +1,58 @@
+/* Brand tokens extracted from https://dfi.wi.gov/ (see migration-work/brand.json) */
+:root {
+  /* colors */
+  --background-color: #fff;
+  --text-color: #000;
+  --heading-color: #222;
+  --muted-text-color: rgb(33 37 41 / 75%);
+  --link-color: #00f;
+  --link-hover-color: #043c77;
+  --light-color: #f2f0ec;
+  --dark-color: #192947;
+  --brand-navy: #192947;
+  --brand-gold: #d1a55a;
+  --brand-warm-light: #f2f0ec;
+  --rule-color: rgb(230 230 230);
+  --tile-background: rgb(255 255 255 / 70%);
+
+  /* fonts: the source uses Helvetica, a system font (no web font to load) */
+  --body-font-family: helvetica, arial, sans-serif;
+  --heading-font-family: helvetica, arial, sans-serif;
+  --heading-font-weight: 500;
+
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
+  --body-line-height: 1.6;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+
+  /* layout */
+  --content-max-width: 1296px; /* Bootstrap container: 1320px less 12px gutters */
+  --section-spacing: 48px;
+
+  /* header height (reserved before the header loads, avoids layout shift):
+     Wisconsin.Gov bar + seal row + nav bar */
+  --nav-height: 300px;
+}
+
+@media (width >= 900px) {
+  :root {
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 40px;
+    --heading-font-size-xl: 32px;
+    --heading-font-size-l: 28px;
+    --heading-font-size-m: 20px;
+    --heading-font-size-s: 17.6px;
+    --heading-font-size-xs: 16px;
+    --section-spacing: 64px;
+    --nav-height: 211px;
+  }
+}

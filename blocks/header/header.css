@@ -1,273 +1,387 @@
-/* header and nav layout */
+/* Header: mobile-first. Values measured on https://dfi.wi.gov/ (see
+   migration-work/navigation-validation). Desktop enhancements start at 900px. */
+
 header .nav-wrapper {
   background-color: var(--background-color);
-  width: 100%;
-  z-index: 2;
-  position: fixed;
-}
-
-header nav {
-  box-sizing: border-box;
-  display: grid;
-  grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
-  align-items: center;
-  gap: 0 24px;
-  margin: auto;
-  max-width: 1248px;
-  height: var(--nav-height);
-  padding: 0 24px;
   font-family: var(--body-font-family);
 }
 
-header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
-  overflow-y: auto;
-  min-height: 100dvh;
+header nav {
+  position: relative;
+  background-color: var(--background-color);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-@media (width >= 900px) {
-  header .nav-wrapper {
-    position: relative;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
+header nav .nav-inner {
+  box-sizing: border-box;
+  max-width: calc(var(--content-max-width) + 24px);
+  margin: 0 auto;
+  padding: 0 12px;
 }
 
-header nav p {
-  margin: 0;
-  line-height: 1;
-}
-
-header nav a:any-link {
-  color: currentcolor;
-}
-
-/* hamburger */
-header nav .nav-hamburger {
-  grid-area: hamburger;
-  height: 22px;
-  display: flex;
-  align-items: center;
-}
-
-header nav .nav-hamburger button {
-  height: 22px;
+header nav button {
   margin: 0;
   border: 0;
-  border-radius: 0;
-  padding: 0;
-  background-color: var(--background-color);
+  background: none;
   color: inherit;
-  overflow: initial;
-  text-overflow: initial;
-  white-space: initial;
-}
-
-header nav .nav-hamburger-icon,
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
-  box-sizing: border-box;
-  display: block;
-  position: relative;
-  width: 20px;
-}
-
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
-  content: '';
-  position: absolute;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon,
-header nav[aria-expanded='false'] .nav-hamburger-icon::before,
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  height: 2px;
-  border-radius: 2px;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::before {
-  top: -6px;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  top: 6px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 22px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::before,
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: 3px;
-  left: 1px;
-  transform: rotate(45deg);
-  transform-origin: 2px 1px;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: unset;
-  bottom: 3px;
-  transform: rotate(-45deg);
-}
-
-@media (width >= 900px) {
-  header nav .nav-hamburger {
-    display: none;
-    visibility: hidden;
-  }
-}
-
-/* brand */
-header .nav-brand {
-  grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
-  line-height: 1;
-}
-
-header nav .nav-brand img {
-  width: 128px;
-  height: auto;
-}
-
-/* sections */
-header nav .nav-sections {
-  grid-area: sections;
-  flex: 1 1 auto;
-  display: none;
-  visibility: hidden;
-}
-
-header nav[aria-expanded='true'] .nav-sections {
-  display: block;
-  visibility: visible;
-  align-self: start;
-}
-
-header nav .nav-sections ul {
-  list-style: none;
-  padding-left: 0;
-  font-size: var(--body-font-size-s);
-}
-
-header nav .nav-sections ul > li {
-  font-weight: 500;
-}
-
-header nav .nav-sections .nav-drop > button {
-  all: unset;
-  display: inline-block;
-  position: relative;
-  padding-right: 16px;
+  font: inherit;
   cursor: pointer;
 }
 
-header nav .nav-sections .nav-drop > button::after {
-  content: '';
-  position: absolute;
-  top: 0.5em;
-  right: 2px;
-  transform: rotate(135deg);
-  width: 6px;
-  height: 6px;
-  border: 2px solid currentcolor;
-  border-radius: 0 1px 0 0;
-  border-width: 2px 2px 0 0;
-}
-
-header nav .nav-sections .nav-drop > button[aria-expanded='true']::after {
-  top: unset;
-  bottom: 0.5em;
-  transform: rotate(315deg);
-}
-
-header nav .nav-sections .nav-drop > button:focus-visible {
-  outline: 2px solid currentcolor;
+header nav :focus-visible {
+  outline: 2px solid var(--link-hover-color);
   outline-offset: 2px;
 }
 
-header nav .nav-sections ul > li > ul {
-  margin-top: 0;
+/* caret after every dropdown toggle, as Bootstrap's .dropdown-toggle::after */
+header nav :is(.nav-utility-toggle, .nav-drop-toggle)::after {
+  content: '';
+  display: inline-block;
+
+  /* the source label ends in a space before the caret */
+  margin-left: 0.64em;
+  vertical-align: 0.255em;
+  border-top: 4px solid;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
 }
 
-header nav .nav-sections ul > li > ul > li {
-  font-weight: 400;
+header nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
+header nav a:any-link {
+  text-decoration: none;
+}
+
+/* shared dropdown panel look (Bootstrap .dropdown-menu) */
+header nav :is(.nav-utility-menu, .nav-search-panel, .nav-panel) {
   display: none;
+  box-sizing: border-box;
+  border: 1px solid rgb(0 0 0 / 17.6%);
+  border-radius: 6px;
+  background-color: var(--background-color);
+  color: rgb(33 37 41);
 }
+
+header nav :is(.nav-utility, .nav-search, .nav-dropdown).is-open :is(.nav-utility-menu, .nav-search-panel, .nav-panel) {
+  display: block;
+}
+
+/* ---------- row 0: Wisconsin.Gov bar ---------- */
+
+header nav .nav-utility {
+  padding: 10px 0 11px;
+  background-color: var(--brand-navy);
+  color: #fff;
+}
+
+header nav .nav-utility-drop {
+  position: relative;
+  display: inline-block;
+}
+
+header nav .nav-utility-toggle {
+  padding: 0;
+  color: #fff;
+}
+
+header nav .nav-utility-toggle::after {
+  margin-left: 0.45em;
+}
+
+header nav .nav-utility-toggle:hover {
+  text-decoration: underline;
+}
+
+header nav .nav-utility-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  z-index: 30;
+  min-width: 10rem;
+  padding: 8px 0;
+}
+
+header nav .nav-utility-menu a:any-link {
+  display: block;
+  padding: 4px 16px;
+  color: rgb(33 37 41);
+  white-space: nowrap;
+}
+
+header nav .nav-utility-menu a:hover,
+header nav .nav-utility-menu a:focus-visible {
+  background-color: #f7f7f7;
+}
+
+/* ---------- row 1: seal + agency name ---------- */
+
+header nav .nav-brand .nav-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 8px;
+  padding-bottom: 7px;
+}
+
+header nav .nav-brand-logo,
+header nav .nav-brand-logo:hover {
+  flex: 0 0 auto;
+  color: inherit;
+  line-height: 0;
+}
+
+header nav .nav-brand-logo img {
+  width: 95px;
+  height: 95px;
+}
+
+header nav .nav-brand-text p {
+  margin: 0;
+}
+
+header nav .nav-brand-eyebrow {
+  color: rgb(91 91 91);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+header nav .nav-brand-title {
+  color: #000;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- row 2: nav bar ---------- */
+
+header nav .nav-bar {
+  position: relative;
+  padding: 8px 0;
+  background-color: var(--brand-warm-light);
+}
+
+header nav .nav-bar > .nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header nav .nav-hamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 46px;
+  height: 31px;
+  margin: 9px 0;
+  padding: 4px 12px;
+  border: 1px solid rgb(0 0 0 / 15%);
+  border-radius: 6px;
+  color: rgb(0 0 0 / 65%);
+  transition: box-shadow 0.15s ease-in-out;
+}
+
+header nav .nav-hamburger:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 4px rgb(0 0 0 / 25%);
+}
+
+header nav .nav-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  order: 3;
+  width: 100%;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+}
+
+header nav .nav-menu > .nav-sections {
+  min-height: 0;
+  overflow: hidden;
+}
+
+header nav.is-menu-open .nav-menu {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.35s ease, visibility 0s;
+}
+
+header nav .nav-drop-toggle {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  color: #000;
+  font-size: 15px;
+  text-align: left;
+}
+
+header nav .nav-drop-toggle[aria-expanded='true'] {
+  font-weight: 600;
+}
+
+header nav .nav-panel {
+  margin-top: 2px;
+  padding: 16px;
+}
+
+header nav .nav-panel-grid {
+  display: grid;
+  gap: 40px;
+}
+
+header nav .nav-panel-title {
+  margin: 0;
+  color: rgb(33 37 41);
+  font-size: 17.6px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+header nav .nav-panel-group {
+  margin: 8px 0 0;
+  padding: 8px 16px 8px 0;
+  color: #000;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+header nav .nav-panel-links a:any-link {
+  display: block;
+  padding: 4px 16px;
+  color: rgb(33 37 41);
+  line-height: 24px;
+}
+
+header nav .nav-panel-links a:hover,
+header nav .nav-panel-links a:focus-visible {
+  background-color: #f7f7f7;
+}
+
+/* search */
+header nav .nav-search {
+  position: relative;
+}
+
+header nav .nav-search-toggle {
+  display: flex;
+  align-items: center;
+  height: 33px;
+  margin: 8px 0;
+  padding: 0;
+  color: #222;
+}
+
+header nav .nav-search-panel {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 30;
+  width: min(400px, calc(100vw - 24px));
+  padding: 10px;
+  background-color: #eaeaea;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 15%);
+}
+
+header nav .nav-search-form {
+  display: flex;
+  align-items: flex-start;
+}
+
+header nav .nav-search-form input {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 41px;
+  padding: 6px 12px;
+  border: 1px solid rgb(222 226 230);
+  border-radius: 6px 0 0 6px;
+  background-color: #fff;
+  color: rgb(33 37 41);
+  font: inherit;
+}
+
+header nav .nav-search-submit {
+  height: 36px;
+  margin-left: -1px;
+  padding: 6px 12px;
+  background-color: var(--brand-gold);
+  color: #000;
+}
+
+header nav .nav-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- desktop ---------- */
 
 @media (width >= 900px) {
-  header nav .nav-sections {
-    display: block;
-    visibility: visible;
-    white-space: nowrap;
+  header nav .nav-brand .nav-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 8px;
   }
 
-  header nav .nav-sections ul {
-    display: flex;
-    gap: 24px;
+  header nav .nav-hamburger {
+    display: none;
+  }
+
+  header nav .nav-menu,
+  header nav.is-menu-open .nav-menu {
+    display: block;
+    order: 0;
+    width: auto;
+    visibility: visible;
+    transition: none;
+  }
+
+  header nav .nav-search-toggle {
     margin: 0;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
-    position: relative;
+  header nav .nav-panel {
+    margin-top: 0;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
-    display: none;
-    position: relative;
+  header nav .nav-menu > .nav-sections {
+    display: flex;
+    overflow: visible;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > button[aria-expanded='true'] + ul {
-    display: block;
+  header nav .nav-drop-toggle {
+    display: inline-block;
+    width: auto;
+    padding: 8px;
+  }
+
+  /* panels drop under the whole bar at full width (the bar is the positioning box) */
+  header nav .nav-dropdown {
+    position: static;
+  }
+
+  header nav .nav-dropdown.is-open .nav-panel {
     position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
-    white-space: initial;
+    top: calc(100% - 1px);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    padding: 16px 16px 32px;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+  header nav .nav-panel-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 24px;
   }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
-  }
-}
-
-/* tools */
-header nav .nav-tools {
-  grid-area: tools;
 }

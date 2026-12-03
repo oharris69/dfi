@@ -1,3 +1,5 @@
+@import url('brand.css');
+
 /*
  * Copyright 2020 Adobe. All rights reserved.
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
@@ -10,66 +12,6 @@
  * governing permissions and limitations under the License.
  */
 
-:root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
-
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
-
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
-
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
-
-  /* nav height */
-  --nav-height: 64px;
-}
-
-/* fallback fonts */
-@font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
-}
-
 body {
   display: none;
   margin: 0;
@@ -77,7 +19,7 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: var(--body-line-height);
 }
 
 body.appear {
@@ -86,6 +28,7 @@ body.appear {
 
 header {
   height: var(--nav-height);
+  background-color: var(--background-color);
 }
 
 header .header,
@@ -104,11 +47,12 @@ h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: var(--heading-color);
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: var(--heading-font-weight);
+  line-height: 1.2;
   scroll-margin: 40px;
 }
 
@@ -125,8 +69,8 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 10px;
 }
 
 code,
@@ -160,14 +104,32 @@ a:any-link {
   overflow-wrap: break-word;
 }
 
-a:hover {
+a:hover,
+a:focus-visible {
   color: var(--link-hover-color);
   text-decoration: underline;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule-color);
+  margin: 20px 0;
+}
+
+/* Links inside running text are underlined: the source's blue links differ from the
+   black body text by colour alone (2.4:1), below the 3:1 that WCAG 1.4.1 needs. */
+main :is(p, li, td, dd) a:any-link {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* buttons */
 p.button-wrapper {
   margin: 12px 0;
+}
+
+main .button-container {
+  display: inline;
 }
 
 a.button:any-link,
@@ -197,20 +159,39 @@ button.button:disabled {
   pointer-events: none;
 }
 
-a.button.primary,
-button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+main a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: underline;
+  white-space: normal;
 }
 
-a.button.primary:hover,
-a.button.primary:focus-visible,
+main a.button.primary:any-link,
+button.button.primary {
+  border: 0;
+  border-radius: 0;
+  padding: 12px 24px;
+  background-color: var(--brand-gold);
+  color: var(--text-color);
+  text-decoration: none;
+  text-transform: capitalize;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+main a.button.primary:hover,
+main a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  background-color: var(--brand-gold);
+  color: var(--text-color);
+  text-decoration: none;
+  box-shadow: 0 0 0 3px rgb(209 165 90 / 40%);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -297,29 +278,150 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: var(--section-spacing) 0;
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: var(--content-max-width);
   margin: auto;
-  padding: 0 24px;
+  padding: 0 12px;
 }
 
 main > .section:first-of-type {
   margin-top: 0;
 }
 
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
+/* a full-bleed hero runs straight into the next band, as on the source */
+main > .section.hero-split-container {
+  margin-bottom: 0;
+}
+
+/* inner pages open with the page title: 24px below the header and above the content */
+main > .section:first-of-type > .default-content-wrapper > h1:first-child,
+main > .section:first-of-type > .default-content-wrapper > .prosemirror-editor:first-child h1 {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+/* content-page-sidebar template: title across the top, then the main column (75%)
+   beside the section styled "sidebar" (25%), as on the source's col-md-9 / col-md-3 */
+.content-page-sidebar main > .section.sidebar > .default-content-wrapper > :first-child {
+  margin-top: 0;
+}
+
+@media (width >= 768px) {
+  .content-page-sidebar main {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, calc((var(--content-max-width) + 24px) * 0.75))
+      minmax(0, calc((var(--content-max-width) + 24px) * 0.25))
+      minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .content-page-sidebar main > .section {
+    grid-column: 2 / 4;
+    margin: 0;
+  }
+
+  .content-page-sidebar main > .section > div {
+    max-width: none;
+  }
+
+  .content-page-sidebar main > .section:not(:first-of-type, .sidebar) {
+    grid-column: 2;
+    grid-row: 2;
+    margin-bottom: var(--section-spacing);
+  }
+
+  .content-page-sidebar main > .section.sidebar {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .content-page-sidebar main > .section:not(:first-of-type, .sidebar) > .default-content-wrapper > :first-child {
+    margin-top: 0;
   }
 }
 
 /* section metadata */
 main .section.light,
-main .section.highlight {
-  background-color: var(--light-color);
+main .section.highlight,
+main .section.light-grey {
+  background-color: var(--brand-warm-light);
   margin: 0;
-  padding: 40px 0;
+  padding: 0;
+}
+
+main .section.dark {
+  background-color: var(--brand-navy);
+  color: #fff;
+}
+
+main .section.dark :is(h1, h2, h3, h4, h5, h6) {
+  color: #fff;
+}
+
+main .section.dark a:any-link {
+  color: #fff;
+}
+
+/* the band's lone "Read More" link is not running text: no underline, as on the source */
+main .section.dark p a:any-link {
+  text-decoration: none;
+}
+
+main .section.dark p a:any-link:hover {
+  text-decoration: underline;
+}
+
+/* dark featured band (news listing): full-width navy panel right under the header, the
+   headline held to the left 5/12 column, a gold bar under it, then the arrow link */
+main > .section.dark {
+  margin: 0;
+  padding: 40px 0 72px;
+}
+
+main > .section.dark + .section {
+  margin-top: 24px;
+}
+
+/* the band's own title spacing overrides the inner-page title rule above */
+/* stylelint-disable-next-line no-descending-specificity */
+main > .section.dark > .default-content-wrapper > h1:first-child,
+main > .section.dark > .default-content-wrapper > .prosemirror-editor:first-child h1 {
+  margin: 0 0 22px;
+}
+
+main > .section.dark h1::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  margin-top: 24px;
+  background-color: var(--brand-gold);
+}
+
+main > .section.dark .default-content-wrapper > p:last-child,
+main > .section.dark .default-content-wrapper > .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}
+
+main > .section.dark .default-content-wrapper > p:last-child > a:only-child::after,
+main > .section.dark .default-content-wrapper > .prosemirror-editor:last-child p > a:only-child::after {
+  content: '→';
+  margin-left: 0.4em;
+}
+
+@media (width >= 768px) {
+  main > .section.dark {
+    padding-bottom: 40px;
+  }
+
+  main > .section.dark > .default-content-wrapper > h1:first-child,
+  main > .section.dark > .default-content-wrapper > .prosemirror-editor:first-child h1 {
+    max-width: calc((var(--content-max-width) + 24px) * 5 / 12 - 24px);
+    padding-top: 24px;
+  }
 }
