@@ -1,27 +1,186 @@
-.cards > ul {
+.cards > ul,
+.cards .prosemirror-editor ul:not(li ul) {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
 }
 
-.cards > ul > li {
-  border: 1px solid #dadada;
+/* default: profile tiles (portrait photo, name, title, bio) in bordered cards;
+   2 per row on small screens, 4 per row from 768px, as on the source */
+.cards:not(.no-images) ul:has(> li > :is(.cards-card-image, .cards-card-body)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+  align-items: start;
+  margin: 16px 0;
+}
+
+.cards:not(.no-images) li:has(> :is(.cards-card-image, .cards-card-body)) {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgb(0 0 0 / 17.6%);
+  border-radius: 6px;
   background-color: var(--background-color);
 }
 
-.cards .cards-card-body {
-  margin: 16px;
-}
-
-.cards .cards-card-image {
+.cards:not(.no-images) .cards-card-image {
   line-height: 0;
 }
 
-.cards > ul > li img {
+/* portraits keep their own (tall) ratio: no crop */
+.cards:not(.no-images) .cards-card-image img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
+  border-radius: 5px 5px 0 0;
+}
+
+.cards:not(.no-images) .cards-card-body {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 16px;
+}
+
+.cards:not(.no-images) .cards-card-body h3 {
+  margin: 0 0 8px;
+  color: var(--heading-color);
+  font-size: calc(1.3rem + 0.6vw);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.cards:not(.no-images) .cards-card-body h4 {
+  margin: 0 0 8px;
+  color: var(--heading-color);
+  font-size: calc(1.275rem + 0.3vw);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.cards:not(.no-images) .cards-card-body p {
+  margin: 16px 0;
+  color: rgb(33 37 41);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (width >= 768px) {
+  .cards:not(.no-images) ul:has(> li > :is(.cards-card-image, .cards-card-body)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1200px) {
+  .cards:not(.no-images) .cards-card-body h3 {
+    font-size: 28px;
+  }
+
+  .cards:not(.no-images) .cards-card-body h4 {
+    font-size: 24px;
+  }
+}
+
+/* no-images: text-only action tiles (heading, text, CTA); like a Bootstrap row,
+   the tiles run into the section's 12px gutters, as on the source */
+.cards.no-images {
+  margin-inline: -12px;
+}
+
+.cards.no-images ul:has(> li > .cards-card-body) {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+}
+
+.cards.no-images li:has(> .cards-card-body) {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  padding: 30px 15px;
+  background-color: var(--tile-background);
+}
+
+/* the source shades each tile in a row a little differently */
+.cards.no-images li:has(> .cards-card-body):nth-child(4n + 2) {
+  background-color: rgb(255 255 255 / 20%);
+}
+
+.cards.no-images li:has(> .cards-card-body):nth-child(4n + 3) {
+  background-color: rgb(0 0 0 / 3%);
+}
+
+.cards.no-images li:has(> .cards-card-body):nth-child(4n) {
+  background-color: rgb(0 0 0 / 7.5%);
+}
+
+.cards.no-images .cards-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+}
+
+.cards.no-images .cards-card-body :is(h2, h3) {
+  margin: 0 0 8px;
+  color: var(--heading-color);
+  font-size: calc(1.3rem + 0.6vw);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.cards.no-images .cards-card-body p {
+  margin: 25px 0;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* CTA: the paragraph holding a single link renders as a full-width gold button */
+.cards.no-images .cards-card-body p:has(> a:only-child),
+.cards.no-images .cards-card-body .prosemirror-editor:has(p > a:only-child) {
+  margin: auto 0 0;
+}
+
+main .cards.no-images .cards-card-body p:has(> a:only-child) a:any-link {
+  display: block;
+  width: 100%;
+  margin: 10px 0 5px;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 0;
+  background-color: var(--brand-gold);
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: capitalize;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+main .cards.no-images .cards-card-body p:has(> a:only-child) a:any-link:hover,
+main .cards.no-images .cards-card-body p:has(> a:only-child) a:any-link:focus-visible {
+  background-color: var(--brand-gold);
+  color: var(--text-color);
+  text-decoration: none;
+  box-shadow: inset 10000px 0 0 rgb(255 255 255 / 20%);
+}
+
+
+@media (width >= 768px) {
+  .cards.no-images ul:has(> li > .cards-card-body) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (width > 992px) {
+  .cards.no-images .cards-card-body p {
+    margin: 5px 0;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards.no-images .cards-card-body :is(h2, h3) {
+    font-size: 28px;
+  }
 }

@@ -1,0 +1,65 @@
+/*
+ * Table Data
+ * Values from the source SharePoint rich-text table style (ms-rteTable-3):
+ * 1px #ababab cell grid, 7px 5px 6px cell padding, 24px line height,
+ * header/even rows rgb(255 255 255 / 85%), odd body rows #d8d8d8.
+ */
+.table-data .table-data-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-data table {
+  width: 100%;
+  border: 1px solid #ababab;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  line-height: 24px;
+}
+
+.table-data th,
+.table-data td {
+  padding: 7px 5px 6px;
+  border: 1px solid #ababab;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-data th {
+  font-weight: 700;
+}
+
+/* header row and even rows sit on the near-white row tint */
+.table-data thead tr,
+.table-data tbody tr {
+  background-color: rgb(255 255 255 / 85%);
+}
+
+/* alternating row shading (data tables with a detected header row):
+   the first body row is shaded, as in the source */
+.table-data table:has(thead) tbody tr:nth-child(odd) {
+  background-color: #d8d8d8;
+}
+
+/* cell content: source paragraphs are spaced 0 0 10px */
+.table-data th :is(p, ul, ol, h1, h2, h3, h4, h5, h6),
+.table-data td :is(p, ul, ol, h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.table-data th :is(h1, h2, h3, h4, h5, h6),
+.table-data td :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* no trailing gap after the last block in a cell (published + editor canvas) */
+.table-data :is(th, td) > :last-child,
+.table-data :is(th, td) > .prosemirror-editor:last-child :is(p, ul, ol, h1, h2, h3, h4, h5, h6) {
+  margin-bottom: 0;
+}
